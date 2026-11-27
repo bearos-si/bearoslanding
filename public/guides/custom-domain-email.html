@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How to Set Up Email on Your Own Domain | BearMail</title>
+    <meta name="description" content="Set up professional email on a domain you already own. Check your DNS provider, connect your domain in BearPortal, create mailboxes, and test delivery.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="BearMail">
+    <meta property="og:title" content="How to Set Up Email on Your Own Domain | BearMail">
+    <meta property="og:description" content="Connect a domain you already own, create professional email addresses, and test mail delivery with BearMail.">
+    <meta property="og:url" content="https://bearos.si/guides/custom-domain-email.html">
+    <link rel="canonical" href="https://bearos.si/guides/custom-domain-email.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <a class="wordmark" href="/">BearMail</a>
+      <nav class="nav-links" aria-label="Site">
+        <a href="/#product">Product</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/guides/custom-domain-email.html" aria-current="page">Guide</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="button nav-account" href="https://app.bearos.si/login">Sign in to BearPortal</a>
+    </header>
+
+    <main id="content" class="guide">
+      <article class="wrap narrow">
+        <header>
+          <h1>How to set up email on your own domain</h1>
+          <p class="lede">Use a domain you already own to create professional addresses like hello@example.com. BearMail hosts your mail and calendar, and BearPortal guides you through connecting the domain.</p>
+        </header>
+
+        <h2>1. Check who manages your DNS</h2>
+        <p>Find out which company manages your domain’s DNS settings. It may be different from the company where you bought the domain. BearPortal currently supports Name.com, Hostinger, and GoDaddy for guided setup. Your website can stay with its current host.</p>
+        <p>If the domain already receives email, list the addresses your team needs and plan how to keep older messages accessible. Changing the domain’s mail routing sends new messages to the new provider. Existing messages stay in their original mailboxes until you move them.</p>
+
+        <h2>2. Create your account and subscribe</h2>
+        <p>Sign up in BearPortal with an email address you can already access. Verify that address, then choose the BearMail subscription. It includes unlimited email and calendar accounts for teammates and AI agents.</p>
+        <p>See <a class="text-link" href="/#pricing">current pricing and trial terms</a> before checkout.</p>
+
+        <h2>3. Connect your domain</h2>
+        <p>Enter your domain in BearPortal and follow the instructions for your DNS provider. When you authorize access, BearPortal sets up the mail records for the domain. Those records tell other mail servers where to deliver messages and help verify outgoing mail.</p>
+        <p>Check BearPortal for setup progress. DNS updates can take time to reach other networks.</p>
+
+        <h2>4. Create mailboxes and test delivery</h2>
+        <ul>
+          <li>Open the administrator console from BearPortal and create the addresses your team needs. You can give an AI agent its own address and calendar.</li>
+          <li>Sign in to webmail with one of the new addresses and its mailbox password. BearPortal shows your webmail address.</li>
+          <li>Send a message to an existing inbox at another provider, then reply from that inbox to verify that the new address can send and receive.</li>
+        </ul>
+
+        <a class="button" href="https://app.bearos.si/register">Get started in BearPortal</a>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p><a class="wordmark" href="/">BearMail</a> by Bearos</p>
+        <nav aria-label="Footer">
+          <a href="/#contact">Contact</a>
+          <a href="https://app.bearos.si/">BearPortal</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

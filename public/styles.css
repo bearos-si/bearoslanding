@@ -281,6 +281,31 @@ h2 {
 
 .faq-items p { color: var(--muted); }
 
+.guide {
+  padding: clamp(2.75rem, 6vw, 5rem) 0;
+}
+
+.guide h1 {
+  max-width: none;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.guide .lede { margin: 1.25rem 0 0; }
+
+.guide h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.5rem;
+  text-align: left;
+}
+
+.guide p + p { margin-top: 0.75rem; }
+
+.guide ul { padding-inline-start: 1.4rem; }
+
+.guide li + li { margin-top: 0.4rem; }
+
+.guide .button { margin-top: 1rem; }
+
 #inquiry {
   display: grid;
   gap: 0.95rem;
@@ -397,7 +422,8 @@ button:focus-visible {
   .nav-links {
     order: 3;
     width: 100%;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
     padding-bottom: 0.25rem;
   }
   .steps { grid-template-columns: 1fr; }
