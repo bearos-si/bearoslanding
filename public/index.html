@@ -3,15 +3,52 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BearMail — Hosted email and calendar for teams and AI agents</title>
-    <meta name="description" content="Get unlimited email and calendar accounts on your company domain for teammates and AI agents with a BearMail subscription.">
-    <meta property="og:title" content="BearMail — Hosted email and calendar for teams and AI agents">
-    <meta property="og:description" content="Get unlimited email and calendar accounts on your company domain for teammates and AI agents with a BearMail subscription.">
+    <title>Business Email for Your Own Domain | BearMail</title>
+    <meta name="description" content="Get professional email at your own domain with BearMail. Unlimited email and calendar accounts for your team and AI agents for $20 USD per month plus tax.">
+    <meta property="og:title" content="Business Email for Your Own Domain | BearMail">
+    <meta property="og:description" content="Get professional email at your own domain with BearMail. Unlimited email and calendar accounts for your team and AI agents for $20 USD per month plus tax.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BearMail">
     <meta property="og:url" content="https://bearos.si/">
     <link rel="canonical" href="https://bearos.si/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bearos.si/#website",
+            "url": "https://bearos.si/",
+            "name": "BearMail"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bearos.si/#service",
+            "url": "https://bearos.si/",
+            "name": "BearMail",
+            "serviceType": "Hosted business email and calendar",
+            "description": "Professional email on your own domain, with unlimited email and calendar accounts for teammates and AI agents.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Bearos"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://bearos.si/#pricing",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": 20,
+                "priceCurrency": "USD",
+                "unitCode": "MON",
+                "valueAddedTaxIncluded": false
+              }
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -28,8 +65,8 @@
 
     <main id="content">
       <section class="hero">
-        <h1>Email and calendar for your team and AI agents</h1>
-        <p class="lede">Get unlimited email and calendar accounts on your company domain. Subscribe and connect your domain in BearPortal.</p>
+        <h1>Professional email for your own domain</h1>
+        <p class="lede">Get unlimited email and calendar accounts for your team and AI agents. Subscribe and connect your company domain in BearPortal.</p>
         <div class="actions">
           <a class="button" href="https://app.bearos.si/register">Get started in BearPortal</a>
           <a class="text-link" href="#pricing">View pricing</a>
@@ -88,6 +125,26 @@
           <p class="pricing-note">Plus applicable tax. The first calendar month is free for eligible accounts. A payment method is required at checkout.</p>
           <div class="actions">
             <a class="button" href="https://app.bearos.si/register">Create a BearPortal account</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="band">
+        <div class="wrap narrow">
+          <h2>Business email questions</h2>
+          <div class="faq-items">
+            <article>
+              <h3>What is a custom-domain email address?</h3>
+              <p>It’s an address that uses your company’s domain after the @ sign, such as hello@example.com. You can create addresses for individuals and for roles like sales or support.</p>
+            </article>
+            <article>
+              <h3>Can I use a domain I already own?</h3>
+              <p>Yes. If Name.com, Hostinger, or GoDaddy manages your domain’s DNS, connect it in BearPortal to configure mail delivery. You can keep your website on its current host.</p>
+            </article>
+            <article>
+              <h3>Where does my team sign in?</h3>
+              <p>Teammates sign in at your webmail address, such as bearmail.example.com. Use BearPortal for your subscription and initial setup.</p>
+            </article>
           </div>
         </div>
       </section>
