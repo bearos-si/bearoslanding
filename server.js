@@ -7,10 +7,12 @@
 // MAIL_FROM_NAME   optional display name, default BearMail
 // PORT             optional, default 3000
 // TRUST_PROXY      optional, set to 1 behind a proxy
+// GA_MEASUREMENT_ID optional GA4 measurement ID, G-XXXXXXXXXX
 
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -54,14 +56,63 @@ function loadEnv(file) {
   }
 }
 
-function securityHeaders() {
+function measurementId() {
+  const id = (process.env.GA_MEASUREMENT_ID || '').trim();
+  return /^G-[A-Z0-9]{4,32}$/.test(id) ? id : '';
+}
+
+function securityHeaders(nonce = '') {
+  const ga = measurementId();
+  const scriptSrc = ["'self'"];
+  const imgSrc = ["'self'"];
+  if (nonce) scriptSrc.push(`'nonce-${nonce}'`);
+  if (ga) {
+    scriptSrc.push('https://www.googletagmanager.com');
+    imgSrc.push('https://www.googletagmanager.com', 'https://*.google-analytics.com');
+  }
+  const directives = [
+    "default-src 'self'",
+    "style-src 'self'",
+    `script-src ${scriptSrc.join(' ')}`,
+    `img-src ${imgSrc.join(' ')}`,
+  ];
+  if (ga) {
+    directives.push(
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
+    );
+  }
+  directives.push("form-action 'self'", "base-uri 'self'", "frame-ancestors 'none'");
   return {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'DENY',
-    'Content-Security-Policy':
-      "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
+    'Content-Security-Policy': directives.join('; '),
   };
+}
+
+function analyticsSnippet(id, nonce) {
+  return [
+    `  <script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+    `  <script nonce="${nonce}">`,
+    '    window.dataLayer = window.dataLayer || [];',
+    '    function gtag(){dataLayer.push(arguments);}',
+    "    gtag('js', new Date());",
+    `    gtag('config', '${id}');`,
+    '  </script>',
+  ].join('\n');
+}
+
+function withAnalytics(html) {
+  const id = measurementId();
+  if (!id || html.includes('googletagmanager.com/gtag/js') || !html.includes('</head>')) {
+    return { html, nonce: '' };
+  }
+  const nonce = crypto.randomBytes(16).toString('base64');
+  const snippet = analyticsSnippet(id, nonce);
+  if (html.includes('\n  </head>')) {
+    return { html: html.replace('\n  </head>', `\n${snippet}\n  </head>`), nonce };
+  }
+  return { html: html.replace('</head>', `${snippet}\n</head>`), nonce };
 }
 
 function sendJson(res, status, payload) {
@@ -120,10 +171,28 @@ function serveStatic(req, res) {
     }
     const ext = path.extname(file);
     const type = MIME[ext] || 'application/octet-stream';
+    if (ext === '.html') {
+      fs.readFile(file, 'utf8', (readErr, html) => {
+        if (readErr) {
+          notFound(res);
+          return;
+        }
+        const page = withAnalytics(html);
+        const body = Buffer.from(page.html);
+        res.writeHead(200, {
+          ...securityHeaders(page.nonce),
+          'Content-Type': type,
+          'Cache-Control': 'no-store',
+          'Content-Length': body.length,
+        });
+        res.end(body);
+      });
+      return;
+    }
     res.writeHead(200, {
       ...securityHeaders(),
       'Content-Type': type,
-      'Cache-Control': ext === '.html' ? 'no-store' : 'public, max-age=300',
+      'Cache-Control': 'public, max-age=300',
     });
     fs.createReadStream(file).pipe(res);
   });
@@ -414,6 +483,13 @@ const server = http.createServer((req, res) => {
 });
 
 const port = Number(process.env.PORT) || 3000;
+const configuredGa = (process.env.GA_MEASUREMENT_ID || '').trim();
+const ga = measurementId();
 server.listen(port, () => {
   console.log(`Landing page at http://localhost:${port}`);
+  if (configuredGa && !ga) {
+    console.error('GA_MEASUREMENT_ID must look like G-XXXXXXXXXX. Analytics is off.');
+  } else if (ga) {
+    console.log(`Google Analytics ${ga}`);
+  }
 });
